@@ -6,7 +6,7 @@
 
 Drop-in `.zip` packages that teach Claude Code how to scaffold apps, ship to the App Store, add on-device AI, and more — distilled from patterns across dozens of real macOS, iOS, Electron, and backend projects.
 
-[![Skills](https://img.shields.io/badge/skills-17-8A2BE2?style=flat-square)](#-skills)
+[![Skills](https://img.shields.io/badge/skills-16-8A2BE2?style=flat-square)](#-skills)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-6E56CF?style=flat-square&logo=anthropic&logoColor=white)](https://docs.claude.com/en/docs/claude-code)
 [![License](https://img.shields.io/github/license/smartaicoach/skills?color=2563eb&style=flat-square)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/smartaicoach/skills?style=flat-square&color=f59e0b)](https://github.com/smartaicoach/skills/stargazers)
@@ -31,7 +31,7 @@ Drop-in `.zip` packages that teach Claude Code how to scaffold apps, ship to the
 
 Each **skill** is a small, self-contained package — a `SKILL.md` plus any supporting scripts — that Claude Code loads on demand and triggers on natural-language phrases (e.g. *"scaffold a new Electron MAS app"*). Skills let you hand Claude Code battle-tested workflows instead of re-explaining them every session.
 
-This repo ships **17 skills** as individual `.zip` archives so you can grab exactly the ones you need.
+This repo ships **16 skills** as individual `.zip` archives so you can grab exactly the ones you need.
 
 ## 🚀 Quick start
 
@@ -58,7 +58,6 @@ unzip <skill>.zip -d ~/.claude/skills/
 | **glass-ui-theme** | Apply a glassmorphic design system to SwiftUI or Electron/React — `GlassTheme.swift` for SwiftUI, `glass-theme.css` for the web. | [⬇](skills/glass-ui-theme.zip) |
 | **mcp-memory-server** | Stand up a local MCP memory server backed by Supabase for persistent project memory across Claude Code sessions. | [⬇](skills/mcp-memory-server.zip) |
 | **menu-bar-app** | A SwiftUI macOS menu bar app template — `MenuBarExtra`, global hotkey registration, and launch-at-login support. | [⬇](skills/menu-bar-app.zip) |
-| **nutanix-engagement** | Scaffold a customer engagement project — Flask pipeline, transcript processing, anti-hallucination validation, Mermaid diagrams, and as-built deliverables. | [⬇](skills/nutanix-engagement.zip) |
 | **omnigraffle** | Read, inspect, create, edit, repair, render, validate, and convert OmniGraffle documents (`.graffle`/`.gtemplate`/`.gstencil`) and SVG/PDF/Visio formats. | [⬇](skills/omnigraffle.zip) |
 | **on-device-llm** | Add `node-llama-cpp` on-device LLM inference to an Electron app — lazy loading, cached model, JSON-schema grammar, and configurable prompts. | [⬇](skills/on-device-llm.zip) |
 | **piper-tts** | Add Piper/sherpa-onnx text-to-speech to a Mac or iOS app — ARM64 native binary, voice-model management, `AVAudioPlayer` playback, and auto-read mode. | [⬇](skills/piper-tts.zip) |
@@ -76,7 +75,7 @@ unzip <skill>.zip -d ~/.claude/skills/
 | 💳 **Monetization & backend** | `storekit-trial` · `supabase-edge-functions` · `mcp-memory-server` |
 | 🧠 **On-device AI & voice** | `on-device-llm` · `piper-tts` |
 | ✅ **App Store readiness** | `apple-compliance-check` · `app-icon-generator` |
-| 📐 **Docs & diagramming** | `omnigraffle` · `nutanix-engagement` |
+| 📐 **Docs & diagramming** | `omnigraffle` |
 
 ## 🔧 How skills work
 
