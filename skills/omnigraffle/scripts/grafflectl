@@ -1,0 +1,185 @@
+#!/usr/bin/env bash
+#
+# grafflectl - single entry point for OmniGraffle document operations.
+#
+# Wraps graffle_plist.py (format-agnostic, no OmniGraffle required) and
+# omnigraffle_bridge.applescript (native automation, requires OmniGraffle)
+# behind one command. Run `grafflectl doctor` first in any new session.
+#
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="${SCRIPT_DIR}/graffle_plist.py"
+BRIDGE="${SCRIPT_DIR}/omnigraffle_bridge.applescript"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+
+usage() {
+	cat <<'EOF'
+Usage: grafflectl <command> [args...]
+
+Commands (no OmniGraffle required):
+  detect INPUT                       Identify which of the 5 container variants INPUT is
+  inspect INPUT                      Concise structural summary
+  extract INPUT OUTPUT_DIR           Normalize any variant to OUTPUT_DIR/data.plist + assets
+  inventory INPUT OUTPUT_JSON        Full structural inventory as JSON
+  validate INPUT                     Structural validation only (archive/plist/asset checks)
+  compare A B                        Semantic diff between two plists/typed-JSON files
+
+Commands (require OmniGraffle):
+  import-svg INPUT.svg OUTPUT.graffle   Native SVG import, saved as .graffle
+  combine OUTPUT.graffle SVG1 [SVG2 ...]   Import multiple SVGs into ONE document, each on its
+                                            own canvas named after its source file
+  render INPUT.graffle OUTPUT_DIR       Export every canvas as PNG into OUTPUT_DIR (visual check)
+  export INPUT.graffle FORMAT OUTPUT    Native export: FORMAT is pdf, png, or svg
+
+Diagnostics:
+  doctor                              Check the environment: macOS, OmniGraffle, sdef,
+                                       save capability, SVG import capability, required
+                                       CLI tools, Python 3 + plistlib, temp-dir write access
+EOF
+}
+
+require_bridge_result() {
+	# The AppleScript bridge returns a JSON string on success or {"error": ...} on failure.
+	# Surface bridge errors as a nonzero exit rather than printing "success" regardless.
+	local result="$1"
+	echo "$result"
+	if echo "$result" | grep -q '"error"'; then
+		return 1
+	fi
+	return 0
+}
+
+cmd_doctor() {
+	echo "=== grafflectl doctor ==="
+	local ok=1
+
+	if [[ "$(uname -s)" != "Darwin" ]]; then
+		echo "[FAIL] Not running on macOS (uname: $(uname -s)) - OmniGraffle automation requires macOS."
+		ok=0
+	else
+		echo "[ OK ] macOS ($(sw_vers -productVersion 2>/dev/null || echo unknown))"
+	fi
+
+	local app_info
+	if app_info="$(osascript "$BRIDGE" application-info 2>&1)"; then
+		echo "[ OK ] OmniGraffle found: $app_info"
+		if echo "$app_info" | grep -q '"save"'; then
+			echo "[ OK ] Scripting dictionary confirms 'save'"
+		else
+			echo "[WARN] Scripting dictionary did not confirm 'save' - re-check sdef output manually"
+		fi
+		if echo "$app_info" | grep -q 'evaluate javascript'; then
+			echo "[ OK ] Omni Automation JavaScript ('evaluate javascript') is available"
+		else
+			echo "[WARN] 'evaluate javascript' not confirmed - inventory-native and JS-based edits may be unavailable on this version"
+		fi
+	else
+		echo "[FAIL] OmniGraffle not found or application-info failed: $app_info"
+		ok=0
+	fi
+
+	for tool in file unzip gzip ditto plutil osascript sdef open; do
+		if command -v "$tool" >/dev/null 2>&1; then
+			echo "[ OK ] $tool present"
+		else
+			echo "[FAIL] $tool missing"
+			ok=0
+		fi
+	done
+
+	if command -v "$PYTHON_BIN" >/dev/null 2>&1; then
+		if "$PYTHON_BIN" -c "import plistlib" >/dev/null 2>&1; then
+			echo "[ OK ] $PYTHON_BIN with plistlib ($("$PYTHON_BIN" --version 2>&1))"
+		else
+			echo "[FAIL] $PYTHON_BIN found but plistlib import failed"
+			ok=0
+		fi
+	else
+		echo "[FAIL] $PYTHON_BIN not found"
+		ok=0
+	fi
+
+	local tmp_test
+	tmp_test="$(mktemp -d 2>/dev/null || true)"
+	if [[ -n "$tmp_test" && -w "$tmp_test" ]]; then
+		echo "[ OK ] temp directory writable ($tmp_test)"
+		rm -rf "$tmp_test"
+	else
+		echo "[FAIL] cannot create/write a temp directory"
+		ok=0
+	fi
+
+	echo "=== $( [[ $ok -eq 1 ]] && echo 'all checks passed' || echo 'one or more checks failed - see [FAIL] lines above' ) ==="
+	[[ $ok -eq 1 ]]
+}
+
+cmd_render() {
+	local input="$1" outdir="$2"
+	mkdir -p "$outdir"
+	local inv_json
+	inv_json="$(mktemp -t grafflectl_inv.XXXXXX.json)"
+	"$PYTHON_BIN" "$PY" inventory "$input" "$inv_json"
+	local canvas_count
+	canvas_count="$("$PYTHON_BIN" -c "import json,sys; print(json.load(open(sys.argv[1]))['total_canvases'])" "$inv_json")"
+	echo "rendering $canvas_count canvas(es) from $input into $outdir"
+	require_bridge_result "$(osascript "$BRIDGE" export-png "$input" "$outdir/render.png")"
+	rm -f "$inv_json"
+}
+
+main() {
+	if [[ $# -eq 0 ]]; then
+		usage
+		exit 1
+	fi
+
+	local cmd="$1"
+	shift || true
+
+	case "$cmd" in
+		detect)
+			"$PYTHON_BIN" "$PY" detect "$@"
+			;;
+		inspect)
+			"$PYTHON_BIN" "$PY" inspect "$@"
+			;;
+		extract)
+			"$PYTHON_BIN" "$PY" extract "$@"
+			;;
+		inventory)
+			"$PYTHON_BIN" "$PY" inventory "$@"
+			;;
+		validate)
+			"$PYTHON_BIN" "$PY" validate "$@"
+			;;
+		compare)
+			"$PYTHON_BIN" "$PY" compare-structure "$@"
+			;;
+		import-svg)
+			require_bridge_result "$(osascript "$BRIDGE" import-svg "$@")"
+			;;
+		combine)
+			require_bridge_result "$(osascript "$BRIDGE" combine-svgs "$@")"
+			;;
+		render)
+			cmd_render "$@"
+			;;
+		export)
+			local input="$1" fmt="$2" output="$3"
+			require_bridge_result "$(osascript "$BRIDGE" "export-${fmt}" "$input" "$output")"
+			;;
+		doctor)
+			cmd_doctor
+			;;
+		-h|--help|help)
+			usage
+			;;
+		*)
+			echo "Unknown command: $cmd" >&2
+			usage
+			exit 1
+			;;
+	esac
+}
+
+main "$@"

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="360" height="120">
+  <rect x="10" y="30" width="140" height="60" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="80" y="65" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1a1a1a" text-anchor="middle">Process</text>
+  <line x1="150" y1="60" x2="205" y2="60" stroke="#1a1a1a" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <rect x="210" y="30" width="140" height="60" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="280" y="65" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1a1a1a" text-anchor="middle">Output</text>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+</svg>

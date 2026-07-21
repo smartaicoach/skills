@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240" height="120">
+  <rect x="20" y="30" width="200" height="60" rx="8" fill="#e8f0fe" stroke="#1a56db" stroke-width="2"/>
+  <text x="120" y="65" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1a1a1a" text-anchor="middle">Input</text>
+</svg>

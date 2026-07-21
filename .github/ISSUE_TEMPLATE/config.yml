@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question in Discussions
+    url: https://github.com/smartaicoach/skills/discussions
+    about: For open-ended questions that aren't a bug report or a skill request. If Discussions isn't enabled on this repo yet, open an issue instead.
+  - name: Claude Code documentation
+    url: https://docs.claude.com/en/docs/claude-code
+    about: Official docs for installing and using Claude Code and skills.

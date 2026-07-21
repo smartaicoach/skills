@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#141b2d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6e56cf"/>
+      <stop offset="100%" stop-color="#8a2be2"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="640" fill="url(#bg)"/>
+
+  <!-- subtle grid dots -->
+  <g fill="#2a3350" opacity="0.5">
+    <circle cx="80" cy="80" r="2.5"/><circle cx="160" cy="80" r="2.5"/><circle cx="240" cy="80" r="2.5"/>
+    <circle cx="80" cy="160" r="2.5"/><circle cx="160" cy="160" r="2.5"/><circle cx="240" cy="160" r="2.5"/>
+    <circle cx="1040" cy="480" r="2.5"/><circle cx="1120" cy="480" r="2.5"/><circle cx="1200" cy="480" r="2.5"/>
+    <circle cx="1040" cy="560" r="2.5"/><circle cx="1120" cy="560" r="2.5"/><circle cx="1200" cy="560" r="2.5"/>
+  </g>
+
+  <rect x="0" y="0" width="10" height="640" fill="url(#accent)"/>
+
+  <text x="90" y="220" font-family="Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#f5f6fa">
+    Claude Code &amp; Claude Co-Work Skills
+  </text>
+
+  <text x="90" y="280" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#9aa5c1">
+    Open-source AI workflow skills
+  </text>
+
+  <!-- simple SVG -> OmniGraffle glyph -->
+  <g transform="translate(90,340)">
+    <rect x="0" y="0" width="120" height="70" rx="8" fill="none" stroke="#6e56cf" stroke-width="3"/>
+    <text x="60" y="42" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#c8cfe6" text-anchor="middle">SVG</text>
+
+    <line x1="132" y1="35" x2="192" y2="35" stroke="#8a2be2" stroke-width="3"/>
+    <polygon points="192,27 208,35 192,43" fill="#8a2be2"/>
+
+    <rect x="220" y="0" width="150" height="70" rx="8" fill="#1e2740" stroke="#8a2be2" stroke-width="3"/>
+    <text x="295" y="42" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#f5f6fa" text-anchor="middle">OmniGraffle</text>
+  </g>
+
+  <text x="90" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="2" fill="#6e56cf">
+    SMARTAICOACH
+  </text>
+</svg>
