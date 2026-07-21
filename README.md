@@ -49,23 +49,23 @@ unzip <skill>.zip -d ~/.claude/skills/
 
 | Skill | Purpose | Download |
 |---|---|:---:|
-| **app-icon-generator** | Generate a 1024×1024 app icon programmatically with Python/Pillow — gradient background, symbol overlay, and every Apple icon size plus `Contents.json`. | [⬇](app-icon-generator.zip) |
-| **apple-compliance-check** | Prescan a macOS/iOS/Electron app for App Store rejection triggers — generate `PrivacyInfo.xcprivacy`, validate entitlements, and flag private-API usage. | [⬇](apple-compliance-check.zip) |
-| **claude-cli-integration** | Add Claude CLI auto-discovery and subprocess execution to a Node.js/Electron app — binary path detection, JSON parsing, and tool scoping. | [⬇](claude-cli-integration.zip) |
-| **document-based-app** | Build a SwiftUI document-based Mac app — `FileDocument`/`ReferenceFileDocument`, a `DocumentGroup` scene, a custom `UTType`, and file-type registration. | [⬇](document-based-app.zip) |
-| **electron-mas-scaffold** | Scaffold an Electron app with a Mac App Store build target — entitlements, hardened runtime, DMG build, and a sign/upload script. | [⬇](electron-mas-scaffold.zip) |
-| **electron-vite-react** | Scaffold an Electron + React 19 + Vite + TypeScript project with `contextBridge`, Tailwind CSS, and a clean IPC structure. | [⬇](electron-vite-react.zip) |
-| **glass-ui-theme** | Apply a glassmorphic design system to SwiftUI or Electron/React — `GlassTheme.swift` for SwiftUI, `glass-theme.css` for the web. | [⬇](glass-ui-theme.zip) |
-| **mcp-memory-server** | Stand up a local MCP memory server backed by Supabase for persistent project memory across Claude Code sessions. | [⬇](mcp-memory-server.zip) |
-| **menu-bar-app** | A SwiftUI macOS menu bar app template — `MenuBarExtra`, global hotkey registration, and launch-at-login support. | [⬇](menu-bar-app.zip) |
-| **nutanix-engagement** | Scaffold a customer engagement project — Flask pipeline, transcript processing, anti-hallucination validation, Mermaid diagrams, and as-built deliverables. | [⬇](nutanix-engagement.zip) |
-| **omnigraffle** | Read, inspect, create, edit, repair, render, validate, and convert OmniGraffle documents (`.graffle`/`.gtemplate`/`.gstencil`) and SVG/PDF/Visio formats. | [⬇](omnigraffle.zip) |
-| **on-device-llm** | Add `node-llama-cpp` on-device LLM inference to an Electron app — lazy loading, cached model, JSON-schema grammar, and configurable prompts. | [⬇](on-device-llm.zip) |
-| **piper-tts** | Add Piper/sherpa-onnx text-to-speech to a Mac or iOS app — ARM64 native binary, voice-model management, `AVAudioPlayer` playback, and auto-read mode. | [⬇](piper-tts.zip) |
-| **storekit-trial** | Add StoreKit 2 in-app purchases plus a time-limited free trial to a SwiftUI macOS/iOS app. | [⬇](storekit-trial.zip) |
-| **supabase-edge-functions** | Deploy and manage Supabase Edge Functions for receipt validation, license management, and user authentication. | [⬇](supabase-edge-functions.zip) |
-| **swiftui-app-scaffold** | Scaffold a SwiftUI macOS app for the Mac App Store — XcodeGen `project.yml`, entitlements, a glass theme, and the app entry point. | [⬇](swiftui-app-scaffold.zip) |
-| **xcodegen-project** | Generate and manage an XcodeGen `project.yml` for iOS/macOS SwiftUI apps — source paths, resources, build phases, framework linking, and multi-target setups. | [⬇](xcodegen-project.zip) |
+| **app-icon-generator** | Generate a 1024×1024 app icon programmatically with Python/Pillow — gradient background, symbol overlay, and every Apple icon size plus `Contents.json`. | [⬇](skills/app-icon-generator.zip) |
+| **apple-compliance-check** | Prescan a macOS/iOS/Electron app for App Store rejection triggers — generate `PrivacyInfo.xcprivacy`, validate entitlements, and flag private-API usage. | [⬇](skills/apple-compliance-check.zip) |
+| **claude-cli-integration** | Add Claude CLI auto-discovery and subprocess execution to a Node.js/Electron app — binary path detection, JSON parsing, and tool scoping. | [⬇](skills/claude-cli-integration.zip) |
+| **document-based-app** | Build a SwiftUI document-based Mac app — `FileDocument`/`ReferenceFileDocument`, a `DocumentGroup` scene, a custom `UTType`, and file-type registration. | [⬇](skills/document-based-app.zip) |
+| **electron-mas-scaffold** | Scaffold an Electron app with a Mac App Store build target — entitlements, hardened runtime, DMG build, and a sign/upload script. | [⬇](skills/electron-mas-scaffold.zip) |
+| **electron-vite-react** | Scaffold an Electron + React 19 + Vite + TypeScript project with `contextBridge`, Tailwind CSS, and a clean IPC structure. | [⬇](skills/electron-vite-react.zip) |
+| **glass-ui-theme** | Apply a glassmorphic design system to SwiftUI or Electron/React — `GlassTheme.swift` for SwiftUI, `glass-theme.css` for the web. | [⬇](skills/glass-ui-theme.zip) |
+| **mcp-memory-server** | Stand up a local MCP memory server backed by Supabase for persistent project memory across Claude Code sessions. | [⬇](skills/mcp-memory-server.zip) |
+| **menu-bar-app** | A SwiftUI macOS menu bar app template — `MenuBarExtra`, global hotkey registration, and launch-at-login support. | [⬇](skills/menu-bar-app.zip) |
+| **nutanix-engagement** | Scaffold a customer engagement project — Flask pipeline, transcript processing, anti-hallucination validation, Mermaid diagrams, and as-built deliverables. | [⬇](skills/nutanix-engagement.zip) |
+| **omnigraffle** | Read, inspect, create, edit, repair, render, validate, and convert OmniGraffle documents (`.graffle`/`.gtemplate`/`.gstencil`) and SVG/PDF/Visio formats. | [⬇](skills/omnigraffle.zip) |
+| **on-device-llm** | Add `node-llama-cpp` on-device LLM inference to an Electron app — lazy loading, cached model, JSON-schema grammar, and configurable prompts. | [⬇](skills/on-device-llm.zip) |
+| **piper-tts** | Add Piper/sherpa-onnx text-to-speech to a Mac or iOS app — ARM64 native binary, voice-model management, `AVAudioPlayer` playback, and auto-read mode. | [⬇](skills/piper-tts.zip) |
+| **storekit-trial** | Add StoreKit 2 in-app purchases plus a time-limited free trial to a SwiftUI macOS/iOS app. | [⬇](skills/storekit-trial.zip) |
+| **supabase-edge-functions** | Deploy and manage Supabase Edge Functions for receipt validation, license management, and user authentication. | [⬇](skills/supabase-edge-functions.zip) |
+| **swiftui-app-scaffold** | Scaffold a SwiftUI macOS app for the Mac App Store — XcodeGen `project.yml`, entitlements, a glass theme, and the app entry point. | [⬇](skills/swiftui-app-scaffold.zip) |
+| **xcodegen-project** | Generate and manage an XcodeGen `project.yml` for iOS/macOS SwiftUI apps — source paths, resources, build phases, framework linking, and multi-target setups. | [⬇](skills/xcodegen-project.zip) |
 
 ## 🗂 Skill categories
 
